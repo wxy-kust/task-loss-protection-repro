@@ -1,0 +1,49 @@
+{
+  "generated_utc": "2026-11-19T14:26:43.377929+00:00",
+  "study_type": "fully synthetic scenario simulation; no real aircraft, region, service-provider, or operational records",
+  "mission_boundary": "generic single-UAV, outdoor, non-emergency, point-to-point task class; only used to frame abstract task profiles",
+  "network_count": 160,
+  "families": {
+    "serial": "串联依赖",
+    "hub": "共享枢纽",
+    "distributed": "分散多源",
+    "modular": "模块化依赖"
+  },
+  "sizes": [
+    16,
+    32
+  ],
+  "replicates_per_family_size": 20,
+  "total_group_failure_rows": 2880,
+  "total_protection_rows": 5280,
+  "task_templates_per_network": 6,
+  "task_overlap_levels": [
+    "低",
+    "高"
+  ],
+  "failure_catalogue": "all single-node and all two-node seed-failure groups, with equal weight assigned to the two failure-size classes; no empirical failure probabilities are claimed",
+  "protection_effectiveness": [
+    0.5,
+    1.0
+  ],
+  "protection_budgets": [
+    1,
+    2,
+    3
+  ],
+  "random_defense_draws": 30,
+  "master_seed": 20261119,
+  "definitions": {
+    "edge": "u -> v means synthetic function v requires synthetic function u; failure propagates to descendants",
+    "task_loss": "equal-weight average fraction of required service-function units unavailable across six synthetic B0-class task profiles; this is not a binary task success probability",
+    "group_task_loss_centrality": "task loss caused by simultaneous failure of a node group, including downstream cascade",
+    "greedy_group_protection": "iteratively choose protected nodes with greatest marginal reduction in equal-class single/pair-failure loss",
+    "exact_reference": "exact worst failure group for k=1..3; exact optimal defense for N=16 only"
+  },
+  "limitations": [
+    "Synthetic topology families and task profiles are research design choices, not empirical estimates of UAV service networks.",
+    "Single/pair failure catalogue weights and protection effectiveness are scenario assumptions, not event probabilities or measured protection rates.",
+    "The normalized task-loss metric is not a real task-success probability, aircraft safety measure, availability, or regional regulatory assessment.",
+    "No target aircraft, geographic area, provider, real service-node list, field test, or operational log was used."
+  ]
+}

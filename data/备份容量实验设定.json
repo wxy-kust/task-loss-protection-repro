@@ -1,0 +1,64 @@
+{
+  "network_count": 160,
+  "network_families": {
+    "serial": "串联依赖",
+    "hub": "共享枢纽",
+    "distributed": "分散多源",
+    "modular": "模块化依赖"
+  },
+  "sizes": [
+    16,
+    32
+  ],
+  "replicates_per_family_size": 20,
+  "task_logic": "Each task has four stages; a stage is unavailable when fewer than q of its r synthetic providers survive. Failure still cascades through the same dependency DAG.",
+  "paired_design": "The original primary provider is retained; backup providers are added from the same synthetic service layer. High-overlap profiles preferentially reuse a synthetic hot pool.",
+  "scenarios": [
+    {
+      "r": 1,
+      "q": 1,
+      "label": "单一供给（1-of-1）"
+    },
+    {
+      "r": 2,
+      "q": 1,
+      "label": "备份供给（1-of-2）"
+    },
+    {
+      "r": 3,
+      "q": 1,
+      "label": "多源冗余（1-of-3）"
+    },
+    {
+      "r": 3,
+      "q": 2,
+      "label": "容量门槛（2-of-3）"
+    }
+  ],
+  "pair_failure_class_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "pair_weight_scope": "The 0.25/0.50/0.75 pair-class weight sensitivity is applied to the 2-of-3 capacity-threshold scenario only; the main experiment uses 0.50.",
+  "protection_effectiveness": [
+    0.5,
+    1.0
+  ],
+  "protection_budgets": [
+    1,
+    2,
+    3
+  ],
+  "random_defense_draws": 30,
+  "group_rows": 11520,
+  "protection_rows": 21120,
+  "pair_weight_rows": 15840,
+  "synergy_rows": 160,
+  "limitations": [
+    "The q-of-r provider and task-stage rules are synthetic capacity/backup scenarios, not measured aviation service capacity.",
+    "The added providers are selected from the same synthetic layer as the primary and do not represent actual suppliers or regulated alternates.",
+    "Pair-class weights and protection effectiveness remain scenario assumptions, not empirical event rates or measured defense success.",
+    "Results can establish conditional algorithm behavior and sensitivity within this design only; they do not establish field performance or real-world safety."
+  ]
+}
